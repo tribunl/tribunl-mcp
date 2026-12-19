@@ -4,7 +4,7 @@
 
 ## Current status
 
-Updated Dec 19, 2026: 628 verdicts (508 complete, 120 reject), 616 vault rows, and 28 epochs. The Dec 17 root is dual published on Base and Solana.
+Updated Dec 19, 2026: 628 verdicts (508 complete, 120 reject), 616 vault rows, and 28 epochs. The Dec 17 root is dual published.
 
 - Judge v24 is fail-closed on every claim. The evaluator and signer are separate roles: the evaluator judges the evidence, and the signer signs the verdict.
 - The hosted MCP server has 7 tools. Sign in on the website and approve the connection, or use the paste fallback: https://tribunl.com/connect/mcp
@@ -75,7 +75,7 @@ No install needed. Hosted MCP paid OAuth is live Dec 18, 2026, with seven tools 
 - `evaluate` is the seventh hosted tool and the paid tool. It requires OAuth with scope `tribunl:evaluate`.
 - OAuth consent binds your existing API key on the Tribunl consent page. Sign in there and approve the `tribunl:evaluate` scope to connect the hosted tool to that key.
 - Trials, Stripe checkout, and pricing are reused from the existing Tribunl account flow. Hosted `evaluate` uses the same trial, Stripe, and pricing setup tied to your API key.
-- GitHub Action: `tribunl/tribunl-action@v1`, usable from GitHub today, not listed on the GitHub Marketplace yet. JavaScript/TypeScript SDK source: https://github.com/tribunl/tribunl-js, not on npm yet, install from a local checkout.
+- GitHub Action: `tribunl/tribunl-action@v1`, usable from GitHub today, listed on the GitHub Marketplace. JavaScript/TypeScript SDK source: https://github.com/tribunl/tribunl-js, not on npm yet, install from a local checkout.
 - The local MCP server is unchanged, with fourteen tools. The pip and uvx install above still applies to the local server.
 - Submitted to the Claude Connectors Directory on Dec 17, 2026. In review.
 - Docs: [thetribunl.com/mcp](https://thetribunl.com/mcp/); Site: [thetribunl.com](https://thetribunl.com); Verdicts: [thetribunl.com/verdicts](https://thetribunl.com/verdicts)
