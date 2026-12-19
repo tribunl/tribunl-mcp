@@ -458,7 +458,7 @@ Test Tribunl on known answers before relying on it for real work.
 
 The Dec 16, 2026 epoch is the first signed epoch root anchored for Tribunl: `0x924242e1a51921dc57469e16c83c0ba56348060524b79c21e1bbd449794742e3`. That root was dual-published on Base mainnet and Base Sepolia on Dec 18, 2026.
 
-Canonical precedent counts: 584 precedent rows, made up of 572 vault rows and 12 self-issued reference rows, with 486 complete and 98 reject. These counts are a public record to inspect, not customer proof. See https://thetribunl.com/verdicts.
+Canonical precedent counts: 628 verdicts, made up of 616 vault rows and 12 self-issued reference rows, with 486 complete and 98 reject. These counts are a public record to inspect, not customer proof. See https://thetribunl.com/verdicts.
 
 ## Changelog
 
