@@ -523,3 +523,4 @@ Lock payment on your rail. Tribunl judges delivered work against the pinned chec
 
 Guide: https://thetribunl.com/pay-on-complete/
 Past verdicts: https://thetribunl.com/verdicts/
+Spec v0.1 and conformance suite: https://github.com/tribunl/tribunl-spec/blob/main/spec/pay-on-complete-0.1.md and https://github.com/tribunl/tribunl-spec/tree/main/conformance . The MCP tools judge; the pattern semantics, finality, and receipt shape are the spec.
