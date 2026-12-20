@@ -63,7 +63,7 @@ Tribunl has no stake in the outcome. It sells no model, runs no agent platform, 
 - `evaluate` is the seventh hosted tool and the paid tool. It requires OAuth with scope `tribunl:evaluate`.
 - OAuth consent binds your existing API key on the Tribunl consent page. Sign in there and approve the `tribunl:evaluate` scope to connect the hosted tool to that key.
 - Trials, Stripe checkout, and pricing are reused from the existing Tribunl account flow. Hosted `evaluate` uses the same trial, Stripe, and pricing setup tied to your API key.
-- GitHub Action: `tribunl/tribunl-action@v1`, usable from GitHub today, not listed on the GitHub Marketplace yet. JavaScript/TypeScript SDK source: https://github.com/tribunl/tribunl-js, not on npm yet, install from a local checkout.
+- GitHub Action: `tribunl/tribunl-action@v1`, listed on the GitHub Marketplace. JavaScript/TypeScript SDK: `npm install @tribunl/sdk`, source https://github.com/tribunl/tribunl-js. Vercel AI SDK adapter: `npm install @tribunl/ai-sdk ai zod`, source https://github.com/tribunl/tribunl-ai-sdk.
 - The local MCP server is unchanged, with fourteen tools. The pip and uvx install above still applies to the local server.
 - Docs: [thetribunl.com/mcp](https://thetribunl.com/mcp/); Site: [thetribunl.com](https://thetribunl.com); Verdicts: [thetribunl.com/verdicts](https://thetribunl.com/verdicts)
 
@@ -84,7 +84,7 @@ Tribunl has no stake in the outcome. It sells no model, runs no agent platform, 
 
 ## Anchored epoch root and precedent counts
 
-The Dec 16, 2026 epoch is the first signed epoch root anchored for Tribunl: `0x924242e1a51921dc57469e16c83c0ba56348060524b79c21e1bbd449794742e3`. That root was dual-published on Base mainnet and Base Sepolia on Dec 18, 2026. Canonical precedent counts: 584 precedent rows, made up of 572 vault rows and 12 self-issued reference rows, with 486 complete and 98 reject. These counts are a public record to inspect, not customer proof.
+The Dec 16, 2026 epoch is the first signed epoch root anchored for Tribunl: `0x924242e1a51921dc57469e16c83c0ba56348060524b79c21e1bbd449794742e3`. That root was dual-published on Base mainnet and Base Sepolia on Dec 18, 2026. The Dec 17, 2026 epoch root `0x610bdc39b081ca9a25f82c5c0606fabdd2ff6b96ef8a1cd2e7c6d5f9db47b0d7` was dual-published on Base mainnet and Base Sepolia on Dec 19, 2026, 12 complete and 10 reject. The Dec 18, 2026 epoch root `0x79df0e9b171151cffc783bc2189482da92fa4a7ab28652b9e65520833828d1b7` was dual-published on Base mainnet and Base Sepolia on Dec 20, 2026, 10 complete and 12 reject, the last dual-published epoch, roots mainnet only from the Dec 19, 2026 epoch onward. Canonical precedent counts, as of Dec 20, 2026: 628 precedent rows, made up of 616 vault rows across 28 epochs through Dec 18 and 12 self-issued reference rows, with 508 complete and 120 reject. These counts are a public record to inspect, not customer proof.
 
 ## Links
 
