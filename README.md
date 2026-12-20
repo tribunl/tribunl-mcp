@@ -519,7 +519,7 @@ Canonical precedent counts, as of Dec 20, 2026: 628 verdicts, made up of 616 vau
 
 ## Pay on Complete
 
-Lock payment on your rail. Tribunl judges delivered work against the pinned checklist. Complete releases. Reject holds for revision, refund, or dispute under rail rules. Rail or parties hold funds. Tribunl never holds funds, no take rate. ACP escrow first, proven Base mainnet.
+Lock payment on your rail. Tribunl judges delivered work against the pinned checklist. Complete releases. Reject holds for revision, refund, or dispute under rail rules. Rail or parties hold funds. Tribunl never holds funds, no take rate. ACP escrow first, provider path proven Base mainnet Dec 14, 2026. ACP evaluator adapter drop-in live in @tribunl/sdk 0.4.0 and tribunl 0.4.0: evaluateAcpJob and evaluate_acp_job complete or reject the escrow job only on a final signed verdict, 48 hour appeal finality by default, fail closed. Mock-tested A1-A12, no live evaluator proof job yet, Tribunl own sidecar does not yet act when named evaluator.
 
 Guide: https://thetribunl.com/pay-on-complete/
 Past verdicts: https://thetribunl.com/verdicts/
