@@ -77,7 +77,7 @@ No install needed. Hosted MCP paid OAuth is live Dec 18, 2026, with seven tools 
 - `evaluate` is the seventh hosted tool and the paid tool. It requires OAuth with scope `tribunl:evaluate`.
 - OAuth consent binds your existing API key on the Tribunl consent page. Sign in there and approve the `tribunl:evaluate` scope to connect the hosted tool to that key.
 - Trials, Stripe checkout, and pricing are reused from the existing Tribunl account flow. Hosted `evaluate` uses the same trial, Stripe, and pricing setup tied to your API key.
-- GitHub Action: `tribunl/tribunl-action@v1`, usable from GitHub today, listed on the GitHub Marketplace. JavaScript/TypeScript SDK: npm install @tribunl/sdk (version 0.2.0) with client.payOnComplete, the Pay on Complete drop-in, source at https://github.com/tribunl/tribunl-js.
+- GitHub Action: `tribunl/tribunl-action@v1` (v1.1.0), usable from GitHub today, listed on the GitHub Marketplace, with the Pay on Complete releasable output: releasable true only on a signed complete verdict that is final, pending-finality inside the 48 hour appeal window, Release Signal receipt on every judged outcome. JavaScript/TypeScript SDK: npm install @tribunl/sdk (version 0.2.0) with client.payOnComplete, the Pay on Complete drop-in, source at https://github.com/tribunl/tribunl-js.
 - The local MCP server is unchanged, with fourteen tools. The pip and uvx install above still applies to the local server.
 - Submitted to the Claude Connectors Directory on Dec 17, 2026. In review.
 - Docs: [thetribunl.com/mcp](https://thetribunl.com/mcp/); Site: [thetribunl.com](https://thetribunl.com); Verdicts: [thetribunl.com/verdicts](https://thetribunl.com/verdicts)
