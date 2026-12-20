@@ -524,3 +524,5 @@ Lock payment on your rail. Tribunl judges delivered work against the pinned chec
 Guide: https://thetribunl.com/pay-on-complete/
 Past verdicts: https://thetribunl.com/verdicts/
 Spec v0.1 and conformance suite: https://github.com/tribunl/tribunl-spec/blob/main/spec/pay-on-complete-0.1.md and https://github.com/tribunl/tribunl-spec/tree/main/conformance . The MCP tools judge; the pattern semantics, finality, and receipt shape are the spec.
+
+Coding agent plugin repo is live at https://github.com/tribunl/tribunl-plugin: one shared bundle with three skills, pay-on-complete, verify-before-merge, and precedent-check, plus Claude, Cursor, OpenAI portable, and Gemini manifests and a reference to the hosted Tribunl MCP server, mock-validated 32/32, manifests not host-validated yet, no directory listing or endorsement claimed until a directory approves it.
