@@ -11,6 +11,7 @@ Updated Dec 19, 2026: 628 verdicts (508 complete, 120 reject), 616 vault rows, a
 - The GitHub Marketplace listing is live. Payment reconciliation, the ledger, and appeal paths are live, along with the badge generator.
 - Adapters are available for LangChain, CrewAI, and AutoGen.
 - Weekly digest: [Interesting Fails Of The Week: The Tribunl Reject Digest, Issue 001](https://thetribunl.com/digest/001/) is live, with reject patterns from verdicts like the ones this server returns. [Archive](https://thetribunl.com/digest/), [RSS](https://thetribunl.com/digest/rss.xml), and [JSON feed](https://thetribunl.com/digest/feed.json).
+- [How it works](https://thetribunl.com/) and [Compare Tribunl](https://thetribunl.com/compare/).
 
 [![Tribunl MCP server](https://mcprush.com/badge/tribunl-mcp/card.svg)](https://mcprush.com/to/tribunl-mcp?ref=badge)
 [![Tribunl MCP server](https://glama.ai/mcp/servers/thecapitalmatrixsystems-lgtm/tribunl-mcp/badges/score.svg)](https://glama.ai/mcp/servers/thecapitalmatrixsystems-lgtm/tribunl-mcp) [![Listed on mcpservers.org](https://img.shields.io/badge/Listed_on-mcpservers.org-blue)](https://mcpservers.org/servers/thecapitalmatrixsystems-lgtm/tribunl-mcp)
