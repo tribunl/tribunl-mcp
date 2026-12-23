@@ -4,7 +4,7 @@
 
 ## Current status
 
-Updated Dec 21, 2026: 650 verdicts (511 complete, 139 reject), 638 vault rows, and 29 epochs through Dec 19. The Dec 17 and Dec 18 roots are dual published, Dec 18 was the last dual-published epoch, roots mainnet only from the Dec 19 epoch onward. The Dec 19, 2026 epoch root `0x2fa8936aee27732d4ec9688d50e175848fd99937db687773be730d5982680158` was published Dec 21, 2026 on Base mainnet only, 3 complete and 19 reject.
+Updated Dec 22, 2026: 694 verdicts (513 complete, 181 reject), 682 vault rows, and 31 epochs through Dec 21. Roots are published through Dec 20; the Dec 21 epoch is built but not published. The Dec 17 and Dec 18 roots are dual published, Dec 18 was the last dual-published epoch, roots mainnet only from the Dec 19 epoch onward. The Dec 19, 2026 epoch root `0x2fa8936aee27732d4ec9688d50e175848fd99937db687773be730d5982680158` was published Dec 21, 2026 on Base mainnet only, 3 complete and 19 reject. The Dec 20, 2026 epoch root `0xab6736b54fff79889b6c2286c09dfd12bb3937b74c8d6eced40e2d24cba84f79` was published Dec 22, 2026 on Base mainnet only, 1 complete and 21 reject.
 
 - Judge v24 is fail-closed on every claim. The evaluator and signer are separate roles: the evaluator judges the evidence, and the signer signs the verdict.
 - The hosted MCP server has 7 tools at https://a2a.thetribunl.com/mcp. Sign in on the website and approve the connection, or use the paste-key fallback. Docs: https://thetribunl.com/mcp/
@@ -460,9 +460,9 @@ Test Tribunl on known answers before relying on it for real work.
 
 The Dec 16, 2026 epoch is the first signed epoch root anchored for Tribunl: `0x924242e1a51921dc57469e16c83c0ba56348060524b79c21e1bbd449794742e3`. That root was dual-published on Base mainnet and Base Sepolia on Dec 18, 2026.
 
-The Dec 17, 2026 epoch root `0x610bdc39b081ca9a25f82c5c0606fabdd2ff6b96ef8a1cd2e7c6d5f9db47b0d7` was dual-published on Base mainnet and Base Sepolia on Dec 19, 2026, 12 complete and 10 reject. The Dec 18, 2026 epoch root `0x79df0e9b171151cffc783bc2189482da92fa4a7ab28652b9e65520833828d1b7` was dual-published on Base mainnet and Base Sepolia on Dec 20, 2026, 10 complete and 12 reject, the last dual-published epoch, roots mainnet only from the Dec 19, 2026 epoch onward. The Dec 19, 2026 epoch root `0x2fa8936aee27732d4ec9688d50e175848fd99937db687773be730d5982680158` was published Dec 21, 2026 on Base mainnet only, 3 complete and 19 reject.
+The Dec 17, 2026 epoch root `0x610bdc39b081ca9a25f82c5c0606fabdd2ff6b96ef8a1cd2e7c6d5f9db47b0d7` was dual-published on Base mainnet and Base Sepolia on Dec 19, 2026, 12 complete and 10 reject. The Dec 18, 2026 epoch root `0x79df0e9b171151cffc783bc2189482da92fa4a7ab28652b9e65520833828d1b7` was dual-published on Base mainnet and Base Sepolia on Dec 20, 2026, 10 complete and 12 reject, the last dual-published epoch, roots mainnet only from the Dec 19, 2026 epoch onward. The Dec 19, 2026 epoch root `0x2fa8936aee27732d4ec9688d50e175848fd99937db687773be730d5982680158` was published Dec 21, 2026 on Base mainnet only, 3 complete and 19 reject. The Dec 20, 2026 epoch root `0xab6736b54fff79889b6c2286c09dfd12bb3937b74c8d6eced40e2d24cba84f79` was published Dec 22, 2026 on Base mainnet only, 1 complete and 21 reject.
 
-Canonical precedent counts, as of Dec 21, 2026: 650 verdicts, made up of 638 vault rows across 29 epochs through Dec 19 and 12 self-issued reference rows, with 511 complete and 139 reject. These counts are a public record to inspect, not customer proof. See https://thetribunl.com/verdicts.
+Canonical precedent counts, as of Dec 22, 2026: 694 verdicts, made up of 682 vault rows across 31 epochs through Dec 21 and 12 self-issued reference rows, with 513 complete and 181 reject. Roots are published through Dec 20; the Dec 21 epoch is built but not published. These counts are a public record to inspect, not customer proof. See https://thetribunl.com/verdicts.
 
 ## Changelog
 
