@@ -6,8 +6,8 @@
 
 Updated Dec 25, 2026: 760 verdicts (513 complete, 247 reject), 748 vault rows, and 34 epochs through Dec 24. Roots are published on Base mainnet through the Dec 23 epoch. The Dec 24 epoch root is built and not yet published. The Dec 17 and Dec 18 roots are dual published, Dec 18 was the last dual-published epoch, roots mainnet only from the Dec 19 epoch onward. The Dec 19, 2026 epoch root `0x2fa8936aee27732d4ec9688d50e175848fd99937db687773be730d5982680158` was published Dec 21, 2026 on Base mainnet only, 3 complete and 19 reject. The Dec 20, 2026 epoch root `0xab6736b54fff79889b6c2286c09dfd12bb3937b74c8d6eced40e2d24cba84f79` was published Dec 22, 2026 on Base mainnet only, 1 complete and 21 reject. The Dec 21, 2026 epoch root `0x927c063afb374b2b76a386b86fc206c103050d29ff5871a0c9cbfa80b204325f` was published Dec 23, 2026 on Base mainnet only, 1 complete and 21 reject. The Dec 22, 2026 epoch root `0x4c90d69d6a5c345c909a222e3480662e783952d0f366fa71beb56c189520b5b1` was published Dec 24, 2026 on Base mainnet only, 0 complete and 22 reject, tx `2cd3e6907bf45e27416be28d8df8ff7247230f04f0c6197f85700c88063f19fb`. The Dec 23, 2026 epoch root `0x62f18a440ac74e85a5d581cb3df294fb608fcfe58f77c2dfeae4aad6e848d97a` was published Dec 25, 2026 on Base mainnet only, 0 complete and 22 reject.
 
-- Judge v26 hardening is fail-closed on every claim, with claim inventory. The evaluator and signer are separate roles: the evaluator judges the evidence, and the signer signs the verdict.
-- The hosted MCP server has 7 tools at https://a2a.thetribunl.com/mcp. Sign in on the website and approve the connection, or use the paste-key fallback. Docs: https://thetribunl.com/mcp/
+- Judge v28 hardening is fail-closed on every claim, with claim inventory. The evaluator and signer are separate roles: the evaluator judges the evidence, and the signer signs the verdict.
+- The hosted MCP server has 10 tools, nine free signed out plus paid evaluate, at https://a2a.thetribunl.com/mcp. Sign in on the website and approve the connection, or use the paste-key fallback. Docs: https://thetribunl.com/mcp/
 - The GitHub Marketplace listing is live. Payment reconciliation, the ledger, and appeal paths are live, along with the badge generator.
 - Adapters are available for LangChain, CrewAI, AutoGen, and the Vercel AI SDK (@tribunl/ai-sdk 0.2.0 on npm, gate aligned to Pay on Complete spec v0.1, 48 hour appeal finality by default, immediate explicit opt-in, Release Signal receipt on every outcome).
 - Weekly digest: [Interesting Fails Of The Week: The Tribunl Reject Digest, Issue 001](https://thetribunl.com/digest/001/) is live, with reject patterns from verdicts like the ones this server returns. [Archive](https://thetribunl.com/digest/), [RSS](https://thetribunl.com/digest/rss.xml), and [JSON feed](https://thetribunl.com/digest/feed.json).
@@ -26,7 +26,7 @@ publish your own checklist (a rubric is a checklist: the rules
 work gets judged against), run a deterministic check pack
 before a webhook, API mutation, or SQL statement executes, and
 read bridge status, from Claude Desktop, Cursor, and other MCP
-clients. Fourteen tools in all in the local MCP server, unchanged. The hosted MCP server at https://a2a.thetribunl.com/mcp has seven tools: six free read tools with no auth, plus paid `evaluate` through OAuth (live Dec 18, 2026). Get an API key at
+clients. Fourteen tools in all in the local MCP server, unchanged. The hosted MCP server at https://a2a.thetribunl.com/mcp has ten tools: nine free read tools with no auth, plus paid `evaluate` through OAuth (live Dec 18, 2026). Get an API key at
 https://thetribunl.com/account/ (API keys section). The
 reputation, precedent_search, and list_rubrics tools need no
 key. Trials
@@ -70,11 +70,11 @@ export TRIBUNL_API_URL="https://a2a.thetribunl.com"
 
 ## Hosted
 
-No install needed. Hosted MCP paid OAuth is live Dec 18, 2026, with seven tools in all at https://a2a.thetribunl.com/mcp.
+No install needed. Hosted MCP paid OAuth is live Dec 18, 2026, with ten tools in all, nine free signed out plus paid evaluate, at https://a2a.thetribunl.com/mcp.
 
 - Add Tribunl by URL in Claude or any remote MCP client: https://a2a.thetribunl.com/mcp
-- Six free read tools, no auth and no account or sign-in: `precedent_search`, `reputation`, `verify_verdict`, `status`, `verify`, `list_rubrics`.
-- `evaluate` is the seventh hosted tool and the paid tool. It requires OAuth with scope `tribunl:evaluate`.
+- Nine free read tools, no auth and no account or sign-in: `precedent_search`, `reputation`, `verify_verdict`, `status`, `verify`, `list_rubrics`, `draft_checklist`, `lessons_for_job`, `preflight_check`.
+- `evaluate` is the tenth hosted tool and the paid tool. It requires OAuth with scope `tribunl:evaluate`.
 - OAuth consent binds your existing API key on the Tribunl consent page. Sign in there and approve the `tribunl:evaluate` scope to connect the hosted tool to that key.
 - Trials, Stripe checkout, and pricing are reused from the existing Tribunl account flow. Hosted `evaluate` uses the same trial, Stripe, and pricing setup tied to your API key.
 - GitHub Action: `tribunl/tribunl-action@v1` (v1.1.0), usable from GitHub today, listed on the GitHub Marketplace, with the Pay on Complete releasable output: releasable true only on a signed complete verdict that is final, pending-finality inside the 48 hour appeal window, Release Signal receipt on every judged outcome. JavaScript/TypeScript SDK: npm install @tribunl/sdk (version 0.3.0) with client.payOnComplete and the x402 helper payOnCompleteX402, seller verdictTokenGate fail closed. Hosted mint is live Dec 23, 2026: Tribunl-issued verdict tokens from the TEE judge signer, POST https://a2a.thetribunl.com/pay-on-complete/tokens, keys at https://a2a.thetribunl.com/pay-on-complete/verdict-token-keys.json (kid tribunl-mint-91ecf8dd5f16fb41), status at /pay-on-complete/tokens/{jti}. Signed final complete only, 48-hour appeal finality by default, immediate and waived finality off, included in the verdict fee, no take rate, Tribunl never holds funds. SDK helper tokens stay agreement-party attestation, distinct, keys not in the Tribunl JWKS. Endpoint and keys live; no live mint proof claimed yet. Source at https://github.com/tribunl/tribunl-js. Python tribunl 0.4.0 on PyPI carries pay_on_complete_x402, verdict_token_gate, and ACP evaluator helpers.
