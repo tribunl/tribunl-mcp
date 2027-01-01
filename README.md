@@ -23,6 +23,8 @@ Haystack component `haystack-tribunl` 0.1.0 is live on PyPI Dec 30, 2026: `Tribu
 
 [![Tribunl MCP server](https://mcprush.com/badge/tribunl-mcp/card.svg)](https://mcprush.com/to/tribunl-mcp?ref=badge)
 [![Tribunl MCP server](https://glama.ai/mcp/servers/tribunl/tribunl-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tribunl/tribunl-mcp) [![Listed on mcpservers.org](https://img.shields.io/badge/Listed_on-mcpservers.org-blue)](https://mcpservers.org/servers/thecapitalmatrixsystems-lgtm/tribunl-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tribunl-tribunl-mcp-7d5a885c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tribunl-tribunl-mcp-7d5a885c)
+
 
 Mainnet live Dec 14, 2026 (0.1.11). Verify AI-generated code,
 research, or deliverables inside a hardware-attested TEE before
