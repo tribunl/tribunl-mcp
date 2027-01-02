@@ -24,7 +24,11 @@ Haystack component `haystack-tribunl` 0.1.0 is live on PyPI Dec 30, 2026: `Tribu
 [![Tribunl MCP server](https://mcprush.com/badge/tribunl-mcp/card.svg)](https://mcprush.com/to/tribunl-mcp?ref=badge)
 [![Tribunl MCP server](https://glama.ai/mcp/servers/tribunl/tribunl-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tribunl/tribunl-mcp) [![Listed on mcpservers.org](https://img.shields.io/badge/Listed_on-mcpservers.org-blue)](https://mcpservers.org/servers/thecapitalmatrixsystems-lgtm/tribunl-mcp)
 
-Mainnet live Dec 14, 2026 (0.1.11). Verify AI-generated code,
+Mainnet live Dec 14, 2026 (0.1.12).
+
+Routing: signed in with trials left and a core/retail job = free trial evaluate; everyone else who can pay USDC = stay signed out, keyless x402 ($2 core/retail, $25 B2B, no account); no USDC = concierge or order checkout.
+
+This local MCP server is API-key/trials only; keyless x402 is the hosted route, not a local tool. Verify AI-generated code,
 research, or deliverables inside a hardware-attested TEE before
 releasing payment or merging. A drop-in Model Context Protocol
 server for Tribunl: submit work for a signed verdict, verify a
@@ -141,7 +145,7 @@ work for a signed verdict.
 | `deliverable` | required | At most 40000 chars |
 | `sources` | `null` | At most 20 entries, each a dict with `id` (required, at most 64 chars) and `text` (at most 20000 chars) and/or `url` (at most 2048 chars). Whole job at most 120000 chars |
 | `rubric` | `"research"` | One of `research`, `retail`, `b2b`, or a published marketplace checklist id `author/slug@version` from `list_rubrics`. House checklists judge today. Judging against author checklists is live now: a job naming one pins its content hash at order time. The buyer pays the tier total, $2 free, $2.50 standard, $3 premium, or $30 B2B, and sees the total, the checklist fee, and the author before paying |
-| `job_value_usd` | required for a new submission | The job value in USD (order total for retail, order value for B2B). A finite nonnegative number, at least $25 for research and retail, no B2B floor beyond nonnegative. Omitting it returns an `input_required` error and no network call is made. Not needed when resuming by `task_id` |
+| `job_value_usd` | `null` | Optional job value in USD (order total for retail, order value for B2B). Omit it and the value is unstated, never defaulted; never invent one. When stated, a finite nonnegative number, at least $25 for research and retail, no B2B floor beyond nonnegative; a stated research/retail value under $25 is refused. Not needed when resuming by `task_id` |
 | `task_id` | `null` | When set, resumes polling that task instead of submitting a new job |
 
 Returns a verdict object with `status` `"verdict"`, `verdict`

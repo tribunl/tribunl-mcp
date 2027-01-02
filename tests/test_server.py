@@ -24,15 +24,14 @@ from unittest.mock import patch
 
 STAGING = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(STAGING))
-# tribunl-mcp 0.1.11 requires tribunl>=0.1.9 (Rubric
-# Marketplace checklist tools plus precedent search and the
-# declaration-aware TVF v0.1 reference verifier).
-# Until that SDK is published and
-# installed, run
-# against the sibling SDK source when it is present, so the
-# tests exercise the exact pairing that will ship.
-SDK_STAGING = Path(__file__).resolve().parents[2] / "tribunl"
-if (SDK_STAGING / "tribunl.py").exists():
+# tribunl-mcp 0.1.12 requires tribunl>=0.4.1. Until that SDK is
+# published and installed, run against the sibling staged SDK
+# source (../python-sdk, package dir tribunl/) when it is
+# present, so the tests exercise the exact pairing that will
+# ship. An installed older SDK refuses an omitted job value
+# client-side and would fail these tests for the wrong reason.
+SDK_STAGING = Path(__file__).resolve().parents[2] / "python-sdk"
+if (SDK_STAGING / "tribunl" / "__init__.py").exists():
     sys.path.insert(0, str(SDK_STAGING))
 
 from tribunl_mcp.server import check_pack, evaluate, list_rubrics, precedent_search, publish_rubric, reputation, status, verify, verify_verdict  # noqa: E402
@@ -315,22 +314,27 @@ class EvaluateTests(ToolTestCase):
         self.assertIn("thetribunl.com", result["message"])
         self.assertEqual(mock.call_count, 0)
 
-    def test_evaluate_job_value_required(self):
-        mock = self.mock_urlopen([])
+    def test_evaluate_job_value_omitted_is_unstated_not_sent(self):
+        mock = self.mock_urlopen([
+            FakeResponse({"jsonrpc": "2.0", "id": "a",
+                          "result": {"task": {"id": "task-1"}}}),
+            FakeResponse(completed_task(self.bundle, self.leaf)),
+        ])
         result = evaluate("B.", "D.")
-        self.assertEqual(result["status"], "error")
-        self.assertEqual(result["error"], "input_required")
-        self.assertIn("job_value_usd is required", result["message"])
-        self.assertIn("minimum $25", result["message"])
-        self.assertEqual(mock.call_count, 0)
+        self.assertEqual(result["status"], "verdict")
+        data = self.body_of(mock, 0)["params"]["message"]["parts"][1]["data"]
+        self.assertNotIn("jobValueUsd", data)
 
-    def test_evaluate_job_value_required_for_b2b(self):
-        mock = self.mock_urlopen([])
+    def test_evaluate_job_value_omitted_allowed_for_b2b(self):
+        mock = self.mock_urlopen([
+            FakeResponse({"jsonrpc": "2.0", "id": "a",
+                          "result": {"task": {"id": "task-1"}}}),
+            FakeResponse(completed_task(self.bundle, self.leaf)),
+        ])
         result = evaluate("B.", "D.", rubric="b2b")
-        self.assertEqual(result["error"], "input_required")
-        self.assertIn("job_value_usd is required", result["message"])
-        self.assertNotIn("minimum $25", result["message"])
-        self.assertEqual(mock.call_count, 0)
+        self.assertEqual(result["status"], "verdict")
+        data = self.body_of(mock, 0)["params"]["message"]["parts"][1]["data"]
+        self.assertNotIn("jobValueUsd", data)
 
     def test_evaluate_job_value_below_floor(self):
         mock = self.mock_urlopen([])
@@ -470,8 +474,8 @@ class RegistryVerifyTests(ToolTestCase):
 
     def test_versions_are_the_staged_pairing(self):
         import tribunl_mcp
-        self.assertEqual(tribunl.__version__, "0.1.9")
-        self.assertEqual(tribunl_mcp.__version__, "0.1.11")
+        self.assertEqual(tribunl.__version__, "0.4.1")
+        self.assertEqual(tribunl_mcp.__version__, "0.1.12")
 
     def test_verify_post_cutover_mainnet_first(self):
         bundle, leaf = self.bundle_on("2026-12-14T08:00:00Z")
@@ -1180,9 +1184,13 @@ class StdioSmokeTests(unittest.TestCase):
         env["TRIBUNL_API_KEY"] = "test-key-123"
         env["TRIBUNL_API_URL"] = f"http://127.0.0.1:{self.port}"
         pythonpath = [str(STAGING)]
-        if (SDK_STAGING / "tribunl.py").exists():
+        if (SDK_STAGING / "tribunl" / "__init__.py").exists():
             pythonpath.insert(0, str(SDK_STAGING))
-        env["PYTHONPATH"] = os.pathsep.join(pythonpath)
+        inherited = [p for p in
+                     os.environ.get("PYTHONPATH", "").split(
+                         os.pathsep) if p]
+        env["PYTHONPATH"] = os.pathsep.join(
+            pythonpath + inherited)
         venv_python = STAGING / ".venv" / "bin" / "python"
         python = str(venv_python) if venv_python.exists() \
             else sys.executable
@@ -1291,17 +1299,31 @@ class StdioSmokeTests(unittest.TestCase):
         check_pack_tool = next(
             t for t in listed["result"]["tools"]
             if t["name"] == "check_pack")
+        check_pack_description = " ".join(
+            check_pack_tool["description"].split())
         self.assertIn("before sending a webhook",
-                      check_pack_tool["description"])
+                      check_pack_description)
         self.assertIn("before running SQL",
-                      check_pack_tool["description"])
-        self.assertIn("$0.02", check_pack_tool["description"])
+                      check_pack_description)
+        self.assertIn("$0.02", check_pack_description)
         evaluate_tool = next(
             t for t in listed["result"]["tools"]
             if t["name"] == "evaluate")
         self.assertIn(
             "job_value_usd",
             evaluate_tool["inputSchema"]["properties"])
+        evaluate_description = " ".join(
+            evaluate_tool["description"].split())
+        self.assertIn("job_value_usd optional", evaluate_description)
+        self.assertIn("never invent one", evaluate_description)
+        self.assertIn(
+            "Routing: signed in with trials left and a core/retail "
+            "job = free trial evaluate; everyone else who can pay "
+            "USDC = stay signed out, keyless x402 ($2 core/retail, "
+            "$25 B2B, no account); no USDC = concierge or order "
+            "checkout.",
+            evaluate_description)
+        self.assertLess(len(evaluate_tool["description"]), 1200)
         precedent_tool = next(
             t for t in listed["result"]["tools"]
             if t["name"] == "precedent_search")

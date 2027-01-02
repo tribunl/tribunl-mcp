@@ -18,6 +18,6 @@ which wraps the live A2A bridge at https://a2a.thetribunl.com.
 Mainnet live Dec 14, 2026. Trials remain testnet.
 """
 
-__version__ = "0.1.11"
+__version__ = "0.1.12"
 
 __all__ = ["__version__"]
